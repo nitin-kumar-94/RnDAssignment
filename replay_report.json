@@ -1,0 +1,152 @@
+{
+  "trace": "01a_trace.csv",
+  "accepted_rows": 492,
+  "rejected_rows": [
+    {
+      "line": 88,
+      "reason": "unsupported GPU request: 3"
+    },
+    {
+      "line": 393,
+      "reason": "unsupported GPU request: 16"
+    }
+  ],
+  "assumptions": [
+    "Timestamps are normalized to UTC; offset timestamps are converted, not treated as UTC.",
+    "Unsupported GPU requests (including 3 and 16) and invalid rows are rejected and listed.",
+    "actual_minutes is simulated runtime after dispatch; the supplied outcome is applied at completion.",
+    "Each node is dedicated to one team; its full idle and minimum billing cost belongs to that team.",
+    "No interruptible nodes are used; launch delays, 3% startup failures, capacity bursts, and the 10-node cap are modeled.",
+    "Each policy starts with the same provider seed; launch order can change which random draw applies to which node."
+  ],
+  "policies": [
+    {
+      "policy": "fair",
+      "jobs": 492,
+      "terminal_outcomes": {
+        "succeeded": 443,
+        "failed": 31,
+        "cancelled": 18
+      },
+      "wait_minutes": {
+        "forecast": {
+          "p50": 5.78,
+          "p95": 126.67,
+          "p99": 134.67
+        },
+        "nlp": {
+          "p50": 7.9,
+          "p95": 250.02,
+          "p99": 276.08
+        },
+        "platform": {
+          "p50": 0.0,
+          "p95": 322.8,
+          "p99": 355.48
+        },
+        "speech": {
+          "p50": 7.02,
+          "p95": 52.68,
+          "p99": 69.12
+        },
+        "vision": {
+          "p50": 107.45,
+          "p95": 245.42,
+          "p99": 253.03
+        }
+      },
+      "total_cost_usd": 3065.3825,
+      "cost_by_team": {
+        "forecast": {
+          "gpu_hours": 167.5833,
+          "cost": 258.5376,
+          "idle_cost": 17.4956
+        },
+        "nlp": {
+          "gpu_hours": 370.4,
+          "cost": 628.7651,
+          "idle_cost": 64.816
+        },
+        "platform": {
+          "gpu_hours": 194.45,
+          "cost": 407.6758,
+          "idle_cost": 9.5567
+        },
+        "speech": {
+          "gpu_hours": 985.6,
+          "cost": 1153.4229,
+          "idle_cost": 76.9146
+        },
+        "vision": {
+          "gpu_hours": 385.6667,
+          "cost": 616.9811,
+          "idle_cost": 44.4911
+        }
+      }
+    },
+    {
+      "policy": "fifo",
+      "jobs": 492,
+      "terminal_outcomes": {
+        "succeeded": 443,
+        "failed": 31,
+        "cancelled": 18
+      },
+      "wait_minutes": {
+        "forecast": {
+          "p50": 7.22,
+          "p95": 126.58,
+          "p99": 136.33
+        },
+        "nlp": {
+          "p50": 7.08,
+          "p95": 66.68,
+          "p99": 82.68
+        },
+        "platform": {
+          "p50": 0.0,
+          "p95": 347.3,
+          "p99": 348.3
+        },
+        "speech": {
+          "p50": 6.85,
+          "p95": 97.77,
+          "p99": 108.77
+        },
+        "vision": {
+          "p50": 110.0,
+          "p95": 264.97,
+          "p99": 274.07
+        }
+      },
+      "total_cost_usd": 3061.1273,
+      "cost_by_team": {
+        "forecast": {
+          "gpu_hours": 167.5833,
+          "cost": 263.9883,
+          "idle_cost": 21.4754
+        },
+        "nlp": {
+          "gpu_hours": 370.4,
+          "cost": 623.0617,
+          "idle_cost": 60.7092
+        },
+        "platform": {
+          "gpu_hours": 194.45,
+          "cost": 405.2186,
+          "idle_cost": 6.5453
+        },
+        "speech": {
+          "gpu_hours": 985.6,
+          "cost": 1164.44,
+          "idle_cost": 82.715
+        },
+        "vision": {
+          "gpu_hours": 385.6667,
+          "cost": 604.4187,
+          "idle_cost": 42.7883
+        }
+      }
+    }
+  ]
+}
